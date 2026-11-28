@@ -21,17 +21,15 @@ Plain HTML, CSS and JavaScript: no framework, no build step, no dependencies
 
 ## How to run
 
-Serve the folder with any static web server, for example:
+Open `index.html` in a browser (double-click works, no server needed), or
+serve the folder with any static web server:
 
 ```sh
 python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
 
-Opening `index.html` straight from the disk also works in browsers that allow
-`fetch()` on `file://` pages (Firefox); Chrome and Edge block it, so the
-language files cannot load there. Use the local server above, or host the
-folder on GitHub Pages or any other static host.
+It also runs as-is on GitHub Pages or any other static host.
 
 A level can be opened directly with `?level=N` or `#N`, e.g.
 `http://localhost:8000/?level=6`. The language can be forced with
@@ -44,12 +42,18 @@ index.html        page: top bar (exit, title, language, sound, fullscreen) + gam
 css/style.css     design tokens, buttons, the few utilities used, game styles
 js/core.js        shared helpers: strings, DOM, storage, icons, sound, routing, dialogs, level board
 js/robot.js       the game: levels, solver, board, program editor, runner, boot
+js/i18n.js        generated bundle of i18n/*.json (loaded as a script, works from file://)
+tools/build_i18n.py  rebuilds js/i18n.js; --check fails if it is stale
 i18n/uz.json      Uzbek strings (default)
 i18n/ru.json      Russian strings
 i18n/en.json      English strings
 ```
 
 ## Languages
+
+The strings live in `i18n/*.json` (the source of truth). After editing them,
+run `python3 tools/build_i18n.py` to regenerate `js/i18n.js`;
+`python3 tools/build_i18n.py --check` exits non-zero if the bundle is stale.
 
 The UZ / RU / EN switch is in the top bar. Uzbek is the default; the choice is
 remembered in `localStorage` (`itf_games_lang`) and can be set with `?lang=`.

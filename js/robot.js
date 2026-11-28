@@ -385,7 +385,7 @@
             window.addEventListener('popstate', openFromUrl);
         }).catch(function (e) {
             console.error(e);
-            stage.replaceChildren(el('p', { class: 'gm-rb-msg is-bad', text: 'Could not load the language file (i18n/*.json). Serve this folder over HTTP, e.g. `python3 -m http.server`, and open http://localhost:8000/.' }));
+            stage.replaceChildren(el('p', { class: 'gm-rb-msg is-bad', text: 'Could not load the interface strings (js/i18n.js). Run: python3 tools/build_i18n.py' }));
         });
     }
 

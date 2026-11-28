@@ -185,14 +185,15 @@
     }
 
     function loadStrings(code) {
-        return fetch('i18n/' + code + '.json', { cache: 'no-cache' })
-            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(function (data) {
-                T = data;
-                lang = code;
-                document.documentElement.lang = code;
-                applyStaticStrings();
-            });
+        // Strings come from js/i18n.js (built from i18n/*.json by tools/build_i18n.py),
+        // loaded by a <script> tag: no fetch(), so the page also works from file://.
+        var all = window.ITF_I18N || {};
+        if (!all[code]) return Promise.reject(new Error('No strings for language "' + code + '" (is js/i18n.js loaded?)'));
+        T = all[code];
+        lang = code;
+        document.documentElement.lang = code;
+        applyStaticStrings();
+        return Promise.resolve();
     }
 
     // Texts in index.html: data-i18n (textContent), data-i18n-title (title attribute).
