@@ -1,5 +1,5 @@
 /*
- * Robot Path ("Robot yo'li") — standalone version of the itfast.uz/games/robot
+ * Robot Path ("Robot yöli") — standalone version of the itfast.uz/games/robot
  * game. The game code below is the original RobotGame, ROBOT_LEVELS,
  * parseLevel and the optimalBlocks solver, unchanged; the boot at the end
  * replaces the site's Laravel page with static-host routing (?level=N / #N)
