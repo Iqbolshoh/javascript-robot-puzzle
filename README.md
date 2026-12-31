@@ -132,7 +132,7 @@ The browser's Back and Forward buttons move between the level board and levels.
 ## 🗂 Project Structure
 
 ```
-js-robot-puzzle/
+javascript-robot-puzzle/
 ├── index.html          # top bar (exit, title, UZ/RU/EN, sound, fullscreen) + game stage
 ├── css/
 │   └── style.css       # colour tokens, buttons, top bar, level board, robot board, result window
