@@ -1,5 +1,5 @@
 /*
- * Shared core for the standalone Robot Path game (taken from itfast.uz
+ * Shared core for the standalone JS Robot Puzzle game (taken from itfast.uz
  * public/js/games.js): strings, DOM helper, localStorage store, lucide
  * icons, Web Audio sound effects, the top bar controls, the result window,
  * the "how to play" row and the level board.
