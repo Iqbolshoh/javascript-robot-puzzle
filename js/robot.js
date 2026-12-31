@@ -1,7 +1,7 @@
 /*
  * JS Robot Puzzle ("Robot yöli" in the UI) — standalone version of the
  * itfast.uz/games/robot game. The game code below is the original RobotGame, ROBOT_LEVELS,
- * parseLevel and the optimalBlocks solver, unchanged; the boot at the end
+ * parseLevel and the optimalBlocks solver; the boot at the end
  * replaces the site's Laravel page with static-host routing (?level=N / #N)
  * and a UZ / RU / EN switch.
  */
@@ -231,6 +231,8 @@
     RobotGame.prototype.place = function (x, y, d, animate) {
         this.pos = { x: x, y: y, d: d };
         this.robot.classList.toggle('is-still', !animate);
+        // A jump back to the start (reset, Clear, a new run) also ends the crash look.
+        if (!animate) this.robot.classList.remove('is-crash');
         this.robot.style.setProperty('--x', x);
         this.robot.style.setProperty('--y', y);
         // Keep the turn continuous (270 -> 360, not back to 0) so it never spins the long way.
@@ -251,6 +253,9 @@
         var self = this;
         if (this.running || !this.program.length) { if (!this.program.length) this.say(t('rb_empty'), 'bad'); return; }
         var p = this.level;
+        // Drop a pending reset from the previous failed run, or it would pull the
+        // robot back to the start in the middle of this one.
+        this.stop();
 
         // Expand ×k into steps, each remembering which chip it came from.
         var steps = [];
@@ -281,7 +286,8 @@
             } else {
                 Sound.play('error');
                 self.say(text, 'bad');
-                setTimeout(function () {
+                // Tracked in self.timer, so Run, Retry or leaving the level cancels it.
+                self.timer = setTimeout(function () {
                     self.place(p.sx, p.sy, p.d, false);
                 }, 550);
             }
@@ -298,10 +304,6 @@
                 if (!p.free(x + DX[d], y + DY[d])) {
                     Sound.play('crash');
                     self.robot.classList.add('is-crash');
-                    setTimeout(function () {
-                        self.robot.classList.remove('is-crash');
-                        self.place(p.sx, p.sy, p.d, false);
-                    }, 500);
                     finish(false, t('rb_crash'));
                     return;
                 }
